@@ -141,6 +141,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[data-v]');
  e.preventDefault();film.classList.toggle('hoch','hoch' in a.dataset);$('#filmtitel').textContent=a.dataset.t;$('#filmlink').href=a.href;
  const f=document.createElement('iframe');f.src=`https://www.youtube-nocookie.com/embed/${a.dataset.v}?autoplay=1&rel=0&playsinline=1&hl=de`;f.title=a.dataset.t;f.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
  platz.replaceChildren(f);film.showModal()});
-$('#film button').onclick=()=>film.close();film.onclick=e=>{if(e.target===film)film.close()};film.onclose=()=>{if(!film.open)platz.replaceChildren()};
+const zu=()=>{platz.replaceChildren();film.close()};
+$('#film button').onclick=zu;film.onclick=e=>{if(e.target===film)zu()};film.oncancel=()=>platz.replaceChildren();
 }</script>
 </html>
