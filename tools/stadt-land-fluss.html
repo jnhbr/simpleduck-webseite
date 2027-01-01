@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="de-CH">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stadt Land Fluss für die Schule mit Buchstaben, Timer und Blatt | Simple Duck</title>
+<meta name="description" content="Zieht Buchstaben, schlägt Kategorien vor und stoppt die Zeit. Das Blatt dazu kannst du drucken.">
+<link rel="stylesheet" href="tools.css?v=1">
+<nav aria-label="Bereiche"><div><a href="../index.html">Simple Duck</a><a href="index.html">Alle Tools</a><a href="../gemeinde/index.html">Meine Gemeinde</a><a href="../index.html#themen">Videos und Arbeitsblätter</a></div></nav>
+<main><div class="kopf"><div><h1>Stadt Land Fluss</h1><p>Zieht Buchstaben, schlägt Kategorien vor und stoppt die Zeit. Das Blatt dazu kannst du drucken.</p></div><button class="w" id="voll">Vollbild</button></div><section id="tool"><div class="buehne"><div class="slf"><div style="text-align:center"><div class="buchst" id="bu" aria-live="polite">?</div><div class="zeit" id="zeit">2:00</div></div>
+<div><ul class="kat" id="kat"></ul><div class="reihe" style="margin-top:22px"><button class="k" id="zieh">Buchstabe ziehen</button><button class="w" id="stopp" disabled>Stopp!</button></div>
+<p class="klein" id="weg" style="margin-top:12px"></p></div></div></div>
+<div class="reihe nd" style="margin-top:20px;align-items:end"><label class="feld"><span>Zeit</span><select id="dauer"><option value="60">1 Minute</option><option value="90">1½ Minuten</option><option value="120" selected>2 Minuten</option><option value="180">3 Minuten</option></select></label>
+<label class="feld" style="flex:1 1 260px"><span>Eigene Kategorien, mit Komma getrennt</span><input type="text" id="eig" maxlength="90"></label>
+<button class="w" id="drei">Andere Kategorien</button><button class="w" id="alle">Alle Buchstaben zurück</button><button class="w" id="druck">Blatt drucken</button></div></section>
+<aside class="heft nd"><img src="../bilder/duke_11.png" alt="" loading="lazy"><div><h3>Kennst du schon unsere Hefte?</h3><p>«Meine Gemeinde» ist ein Heimatkunde-Heft, das nur von einem Ort handelt: mit Landeskarte, Flagge und Geschichte, für drei Stufen.</p><a class="w" href="../gemeinde/index.html">Hefte ansehen</a></div></aside></main>
+<div id="blatt"></div>
+<footer><div class="in"><p>Die Tools sind gratis, ohne Anmeldung und ohne Cookies. Was du einträgst, speichert nur dein Browser auf diesem Gerät. <a href="../index.html#impressum">Impressum und Datenschutz</a></p></div></footer>
+<script src="gemein.js?v=1"></script><script src="slf.js?v=1"></script>
+</html>

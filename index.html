@@ -43,6 +43,9 @@ nav a:first-child{font:800 27px Barlow,sans-serif;margin-right:auto;padding-righ
 #gemeinde .knopf{background:var(--blau);margin-top:20px}
 #gemeinde h2{font-family:Carlito,Calibri,sans-serif;font-size:clamp(34px,4vw,50px)}
 
+#tools{background:#edf1ef}#tools .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:30px clamp(30px,6vw,90px);align-items:center}#tools .knopf{margin-top:22px}
+#tools ul{list-style:none;margin:0;padding:0;border-top:1px solid #b9c3be}#tools li a{display:flex;align-items:center;min-height:58px;border-bottom:1px solid #b9c3be;color:var(--ink);font-size:24px;font-weight:700;text-decoration:none}#tools li a:hover{text-decoration:underline;text-underline-offset:5px}
+
 #filter{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0}
 #filter button{min-height:46px;padding:0 18px;border:2px solid var(--ink);border-radius:6px;background:#fff;color:var(--ink);font:700 18px Carlito,Calibri,sans-serif;cursor:pointer}
 #filter [aria-pressed=true]{background:var(--ink);color:#fff}
@@ -77,7 +80,7 @@ nav a:first-child{font:800 27px Barlow,sans-serif;margin-right:auto;padding-righ
 footer{background:var(--ink);color:#d5dedb;font-size:16px}
 footer .in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}footer h3{color:#fff;font-size:18px;margin-bottom:6px}footer a{color:#fff}
 @media(max-width:860px){
- #start .in,#mehr .in,footer .in{grid-template-columns:minmax(0,1fr)}
+ #start .in,#tools .in,#mehr .in,footer .in{grid-template-columns:minmax(0,1fr)}
  #start svg{width:106%;margin-left:-3%}
  #liste{grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}
  #reihe{display:flex;overflow-x:auto;padding-bottom:10px}#reihe a{flex:0 0 170px}
@@ -86,7 +89,7 @@ footer .in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}f
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 
-<nav aria-label="Bereiche"><div><a href="#start">Simple Duck</a><a href="gemeinde/index.html">Meine Gemeinde</a><a href="#themen">Videos und Arbeitsblätter</a><a href="#kurz">Kurzvideos</a><a href="#mehr">Malbuch</a></div></nav>
+<nav aria-label="Bereiche"><div><a href="#start">Simple Duck</a><a href="tools/index.html">Tools</a><a href="gemeinde/index.html">Meine Gemeinde</a><a href="#themen">Videos und Arbeitsblätter</a><a href="#kurz">Kurzvideos</a><a href="#mehr">Malbuch</a></div></nav>
 
 <section class="band" id="start"><div class="in">
  <div class="t"><h1>Simple Duck</h1><p class="lead">Schweizer Schulwissen einfach erklärt, mit Duke, der Stockente.</p><a class="knopf" href="#themen">Thema aussuchen</a></div>
@@ -98,6 +101,11 @@ footer .in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}f
  <p class="lead">Heimatkunde-Hefte, die nur von einem Ort handeln. Mit echter Landeskarte, Flagge und Geschichte, für drei Stufen. Wir beginnen im Kanton Thurgau.</p>
  <a class="knopf" href="gemeinde/index.html">Gemeinde suchen</a>
 </div></div></section>
+
+<section class="band" id="tools"><div class="in">
+ <div><h2>Tools für deinen Unterricht</h2><p class="lead">Sechs Helfer für den Beamer. Gratis, ohne Anmeldung, und Namen bleiben auf deinem Gerät.</p><a class="knopf" href="tools/index.html">Alle Tools ansehen</a></div>
+ <ul><li><a href="tools/quiz.html">Team-Quiz</a></li><li><a href="tools/stadt-land-fluss.html">Stadt Land Fluss</a></li><li><a href="tools/teams.html">Teams losen</a></li><li><a href="tools/tischordnung.html">Tischordnung</a></li><li><a href="tools/timer.html">Timer und Lärmampel</a></li><li><a href="tools/gluecksrad.html">Glücksrad und Würfel</a></li></ul>
+</div></section>
 
 <section class="band" id="themen"><div class="in">
  <h2>Videos und Arbeitsblätter</h2>
@@ -120,7 +128,7 @@ footer .in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}f
 <footer class="band"><div class="in">
  <div><h3>Simple Duck</h3><p>Texte, Videos und Hefte entstehen mit Hilfe von KI-Werkzeugen. Karten und Landesgrenze: © swisstopo.</p></div>
  <div id="impressum"><h3>Impressum</h3><p>Jan Helfenberger<br>Mühlegasse 2<br>8272 Ermatingen<br><a href="mailto:info@simpleduck.ch">info@simpleduck.ch</a></p></div>
- <div><h3>Datenschutz</h3><p>Diese Seite setzt keine Cookies und zählt keine Besuche. Bilder und Schriften liegen auf der Seite selbst. Erst wenn du ein Video startest oder einen Link zu YouTube, TikTok, Instagram, eduki oder Amazon anklickst, gelten deren Regeln. Beim Starten eines Videos erhält YouTube (Google) deine IP-Adresse. Die Seite liegt bei GitHub (USA). GitHub speichert aus technischen Gründen Zugriffe, zum Beispiel die IP-Adresse.</p></div>
+ <div><h3>Datenschutz</h3><p>Diese Seite setzt keine Cookies und zählt keine Besuche. Was du in den Tools einträgst, zum Beispiel Namen, speichert nur dein Browser auf deinem Gerät. Die Lärmampel misst die Lautstärke nur im Browser und nimmt nichts auf. Bilder und Schriften liegen auf der Seite selbst. Erst wenn du ein Video startest oder einen Link zu YouTube, TikTok, Instagram, eduki oder Amazon anklickst, gelten deren Regeln. Beim Starten eines Videos erhält YouTube (Google) deine IP-Adresse. Die Seite liegt bei GitHub (USA). GitHub speichert aus technischen Gründen Zugriffe, zum Beispiel die IP-Adresse.</p></div>
 </div></footer>
 
 <dialog id="film" aria-labelledby="filmtitel"><div><h3 id="filmtitel"></h3><button class="knopf" type="button">Schliessen</button></div><section></section><p><a id="filmlink" target="_blank" rel="noopener">Auf YouTube ansehen</a></p></dialog>

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="de-CH">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Teams losen: Gruppen für die Klasse einteilen | Simple Duck</title>
+<meta name="description" content="Teilt die Klasse in gleich grosse Teams. Wer nicht zusammen soll, kommt nicht zusammen.">
+<link rel="stylesheet" href="tools.css?v=1">
+<nav aria-label="Bereiche"><div><a href="../index.html">Simple Duck</a><a href="index.html">Alle Tools</a><a href="../gemeinde/index.html">Meine Gemeinde</a><a href="../index.html#themen">Videos und Arbeitsblätter</a></div></nav>
+<main><div class="kopf"><div><h1>Teams losen</h1><p>Teilt die Klasse in gleich grosse Teams. Wer nicht zusammen soll, kommt nicht zusammen.</p></div><button class="w" id="voll">Vollbild</button></div><section id="tool"><div class="zwei"><div class="seite"><label class="feld"><span>Namen, einer pro Zeile</span><textarea id="namen" spellcheck="false" autocomplete="off"></textarea></label>
+<p class="klein">Die Namen bleiben in diesem Browser. Wir erhalten sie nie. Vornamen genügen.</p><label class="feld"><span>Nicht ins gleiche Team</span><textarea id="paare" style="min-height:90px" spellcheck="false" placeholder="Mia / Leo"></textarea></label><div><button class="w" id="namenweg">Namen löschen</button></div></div>
+<div class="buehne"><div class="reihe" id="art"><button class="w" data-a="anzahl" aria-pressed="true">Anzahl Teams</button><button class="w" data-a="pro" aria-pressed="false">Personen pro Team</button>
+<button class="w" id="minder" aria-label="eins weniger">−</button><b id="zahl" style="font-size:30px;min-width:1.4em;text-align:center">4</b><button class="w" id="mehr" aria-label="eins mehr">+</button></div>
+<p id="info" style="margin:14px 0;min-height:27px"></p><div class="reihe"><button class="k" id="los">Losen</button><button class="w" id="kop" disabled>Liste kopieren</button></div>
+<p class="meld" id="meld" role="status" style="margin:12px 0"></p><p id="leer" class="klein">Hier erscheinen die Teams.</p><div class="gruppen" id="aus" aria-live="polite"></div></div></div></section>
+<aside class="heft nd"><img src="../bilder/duke_11.png" alt="" loading="lazy"><div><h3>Kennst du schon unsere Hefte?</h3><p>«Meine Gemeinde» ist ein Heimatkunde-Heft, das nur von einem Ort handelt: mit Landeskarte, Flagge und Geschichte, für drei Stufen.</p><a class="w" href="../gemeinde/index.html">Hefte ansehen</a></div></aside></main>
+<div id="blatt"></div>
+<footer><div class="in"><p>Die Tools sind gratis, ohne Anmeldung und ohne Cookies. Was du einträgst, speichert nur dein Browser auf diesem Gerät. <a href="../index.html#impressum">Impressum und Datenschutz</a></p></div></footer>
+<script src="gemein.js?v=1"></script><script src="teams.js?v=1"></script>
+</html>

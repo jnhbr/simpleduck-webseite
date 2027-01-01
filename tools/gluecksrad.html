@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="de-CH">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Glücksrad und Würfel für die Schule | Simple Duck</title>
+<meta name="description" content="Zieht Namen oder Begriffe, auf Wunsch jeden nur einmal. Dazu Würfel mit 6 bis 20 Seiten.">
+<link rel="stylesheet" href="tools.css?v=1">
+<nav aria-label="Bereiche"><div><a href="../index.html">Simple Duck</a><a href="index.html">Alle Tools</a><a href="../gemeinde/index.html">Meine Gemeinde</a><a href="../index.html#themen">Videos und Arbeitsblätter</a></div></nav>
+<main><div class="kopf"><div><h1>Glücksrad und Würfel</h1><p>Zieht Namen oder Begriffe, auf Wunsch jeden nur einmal. Dazu Würfel mit 6 bis 20 Seiten.</p></div><button class="w" id="voll">Vollbild</button></div><section id="tool"><div class="reihe" style="margin-bottom:16px"><button class="w" data-reiter="rad">Glücksrad</button><button class="w" data-reiter="wuerfel">Würfel</button></div>
+<div id="rad"><div class="zwei"><div class="seite"><label class="feld"><span>Namen oder Begriffe, einer pro Zeile</span><textarea id="namen" spellcheck="false" autocomplete="off"></textarea></label>
+<p class="klein">Die Namen bleiben in diesem Browser. Wir erhalten sie nie. Vornamen genügen.</p><label class="haken"><input type="checkbox" id="raus" checked> Gezogene nicht nochmals ziehen</label><p class="klein" id="dr"></p><div class="reihe"><button class="w" id="zur">Alle zurück</button><button class="w" id="namenweg">Namen löschen</button></div></div>
+<div class="buehne rad"><div class="sieger" id="sieg" aria-live="polite"></div><canvas aria-label="Glücksrad"></canvas><button class="k" id="dreh">Drehen</button></div></div></div>
+<div class="buehne" id="wuerfel" hidden><div class="wuerfel" id="wf"></div><div class="sieger" id="summe" aria-live="polite"></div><div class="reihe" style="justify-content:center;margin-top:16px;align-items:end"><label class="feld"><span>Anzahl</span><select id="nw"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label><label class="feld"><span>Seiten</span><select id="wart"><option value="6">6</option><option value="10">10</option><option value="12">12</option><option value="20">20</option></select></label><button class="k" id="wirf">Würfeln</button></div></div></section>
+<aside class="heft nd"><img src="../bilder/duke_11.png" alt="" loading="lazy"><div><h3>Kennst du schon unsere Hefte?</h3><p>«Meine Gemeinde» ist ein Heimatkunde-Heft, das nur von einem Ort handelt: mit Landeskarte, Flagge und Geschichte, für drei Stufen.</p><a class="w" href="../gemeinde/index.html">Hefte ansehen</a></div></aside></main>
+<div id="blatt"></div>
+<footer><div class="in"><p>Die Tools sind gratis, ohne Anmeldung und ohne Cookies. Was du einträgst, speichert nur dein Browser auf diesem Gerät. <a href="../index.html#impressum">Impressum und Datenschutz</a></p></div></footer>
+<script src="gemein.js?v=1"></script><script src="rad.js?v=1"></script>
+</html>

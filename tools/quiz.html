@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="de-CH">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Team-Quiz für die Klasse: gratis und ohne Anmeldung | Simple Duck</title>
+<meta name="description" content="Fast 800 Fragen in 20 Themen für den Beamer. Die Klasse spielt in Teams und braucht keine Geräte.">
+<link rel="stylesheet" href="tools.css?v=1">
+<nav aria-label="Bereiche"><div><a href="../index.html">Simple Duck</a><a href="index.html">Alle Tools</a><a href="../gemeinde/index.html">Meine Gemeinde</a><a href="../index.html#themen">Videos und Arbeitsblätter</a></div></nav>
+<main><div class="kopf"><div><h1>Team-Quiz</h1><p>Fast 800 Fragen in 20 Themen für den Beamer. Die Klasse spielt in Teams und braucht keine Geräte.</p></div><button class="w" id="voll">Vollbild</button></div><section id="tool"><div class="buehne" id="start"><h2>Thema</h2><div class="sets" id="sets"></div>
+<div style="display:grid;gap:20px;margin-top:30px"><div class="feld"><span>Anzahl Fragen</span><div class="reihe" id="anz"></div></div>
+<div class="feld"><span>Zeit pro Frage</span><div class="reihe" id="sek"></div></div>
+<div class="feld"><span>Anzahl Teams</span><div class="reihe" id="nt"></div></div>
+<div class="feld"><span>Teamnamen (freiwillig)</span><div class="sets" id="tn"></div></div>
+<div><button class="k" id="los">Quiz starten</button></div></div></div>
+<div class="buehne" id="runde" hidden><div class="reihe" style="justify-content:space-between"><b id="nr"></b><button class="w" id="ab">Beenden</button></div>
+<div class="frage" id="fr" aria-live="polite"></div><div class="balken"><i id="bal"></i></div><div class="antw" id="antw"></div>
+<div class="reihe" style="justify-content:space-between;margin-bottom:14px"><p id="hin"></p><button class="k" id="weiter"></button></div><div class="teams" id="teams"></div></div>
+<div class="buehne" id="ende" hidden><h2>Rangliste</h2><ol class="rang" id="rang"></ol><button class="k" id="neu">Neues Quiz</button></div></section>
+<aside class="heft nd"><img src="../bilder/duke_11.png" alt="" loading="lazy"><div><h3>Kennst du schon unsere Hefte?</h3><p>«Meine Gemeinde» ist ein Heimatkunde-Heft, das nur von einem Ort handelt: mit Landeskarte, Flagge und Geschichte, für drei Stufen.</p><a class="w" href="../gemeinde/index.html">Hefte ansehen</a></div></aside></main>
+<div id="blatt"></div>
+<footer><div class="in"><p>Die Tools sind gratis, ohne Anmeldung und ohne Cookies. Was du einträgst, speichert nur dein Browser auf diesem Gerät. <a href="../index.html#impressum">Impressum und Datenschutz</a></p></div></footer>
+<script src="gemein.js?v=1"></script><script src="fragen.js?v=1"></script><script src="quiz.js?v=1"></script>
+</html>

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="de-CH">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Timer und Lärmampel für das Schulzimmer | Simple Duck</title>
+<meta name="description" content="Eine grosse Uhr für Arbeitsphasen und eine Ampel, die auf die Lautstärke im Zimmer reagiert.">
+<link rel="stylesheet" href="tools.css?v=1">
+<nav aria-label="Bereiche"><div><a href="../index.html">Simple Duck</a><a href="index.html">Alle Tools</a><a href="../gemeinde/index.html">Meine Gemeinde</a><a href="../index.html#themen">Videos und Arbeitsblätter</a></div></nav>
+<main><div class="kopf"><div><h1>Timer und Lärmampel</h1><p>Eine grosse Uhr für Arbeitsphasen und eine Ampel, die auf die Lautstärke im Zimmer reagiert.</p></div><button class="w" id="voll">Vollbild</button></div><section id="tool"><div class="reihe" style="margin-bottom:16px"><button class="w" data-reiter="timer">Timer</button><button class="w" data-reiter="ampel">Lärmampel</button></div>
+<div class="buehne uhr" id="timer"><div class="zeit" id="zeit" role="timer">5:00</div><div class="reihe" id="vor" style="justify-content:center"><button class="w" data-m="1">1 min</button><button class="w" data-m="3">3 min</button><button class="w" data-m="5">5 min</button><button class="w" data-m="10">10 min</button><button class="w" data-m="15">15 min</button><button class="w" data-m="20">20 min</button></div>
+<div class="reihe" style="justify-content:center;margin-top:16px"><button class="k" id="los">Start</button><button class="w" id="plus">+ 1 min</button><button class="w" id="null">Zurücksetzen</button></div></div>
+<div class="buehne ampel" id="ampel" hidden><div class="licht" aria-hidden="true"><i></i><i></i><i></i></div><div style="display:grid;gap:14px;width:100%"><div class="sieger" id="zust" style="text-align:left;min-height:2.2em;display:flex;align-items:center">Ausgeschaltet</div>
+<div class="pegel"><div class="balken"><i id="peg"></i></div><span id="marke"></span></div><label class="feld"><span>Ab hier ist es zu laut</span><input type="range" id="gr" min="20" max="95" value="62"></label>
+<div class="reihe"><button class="k" id="mik">Mikrofon einschalten</button><b id="mal">0-mal zu laut</b><button class="w" id="nulll">Auf null</button></div>
+<label class="haken"><input type="checkbox" id="piep"> Ton bei Rot</label><p class="klein">Die Lautstärke wird nur in diesem Browser gemessen. Es wird nichts aufgenommen.</p></div></div></section>
+<aside class="heft nd"><img src="../bilder/duke_11.png" alt="" loading="lazy"><div><h3>Kennst du schon unsere Hefte?</h3><p>«Meine Gemeinde» ist ein Heimatkunde-Heft, das nur von einem Ort handelt: mit Landeskarte, Flagge und Geschichte, für drei Stufen.</p><a class="w" href="../gemeinde/index.html">Hefte ansehen</a></div></aside></main>
+<div id="blatt"></div>
+<footer><div class="in"><p>Die Tools sind gratis, ohne Anmeldung und ohne Cookies. Was du einträgst, speichert nur dein Browser auf diesem Gerät. <a href="../index.html#impressum">Impressum und Datenschutz</a></p></div></footer>
+<script src="gemein.js?v=1"></script><script src="timer.js?v=1"></script>
+</html>
