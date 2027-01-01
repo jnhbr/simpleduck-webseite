@@ -1,0 +1,1 @@
+Array.prototype.forEach.call(document.querySelectorAll('.mit-knopf span'),function(e){e.textContent=mitKurz()})

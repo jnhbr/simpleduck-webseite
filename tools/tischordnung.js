@@ -1,0 +1,1 @@
+state.route={name:'sitzplan'};window.sdSeite=function(){renderSitzplan()};render();
