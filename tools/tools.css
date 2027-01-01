@@ -43,3 +43,10 @@
 .sd-sreihe{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 12px}.sd-sreihe .btn{min-height:48px;padding:0 20px;font-size:17px}.sd-sreihe .btn:disabled{opacity:.45;cursor:default}
 .sd-fuss button{all:unset;cursor:pointer;color:#fff;text-decoration:underline}.sd-fuss button:focus-visible{outline:3px solid #f6b223;outline-offset:3px}
 .sd-geraet{margin-top:30px;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between;border-top:1px solid #d5dedb;padding-top:24px}.sd-geraet h2{margin:0 0 4px;font-size:22px}.sd-geraet p{margin:0;font-size:17px;line-height:1.45;max-width:60ch}.sd-geraet .btn{min-height:48px;padding:0 22px;font-size:17px}
+
+/* Bühne mit Strahlen für Ruhephase, Zufall, Würfel, Glücksrad und Gruppen (Klasse setzt huelle.js) */
+.sd-buehne .wu-settings,.sd-buehne .wu-history,.sd-buehne .wu-hint,.sd-buehne .wd-check,.sd-buehne .gl-info,.sd-buehne .kz-stage>.qh-sub{color:#fff;opacity:1}
+.sd-buehne .wu-history,.sd-buehne .wu-hint,.sd-buehne .wu-settings,.sd-buehne .wd-check,.sd-buehne .gl-info{font-size:16px}
+.sd-buehne .wd-hit .wd-name,.sd-buehne .gl-hit .gl-result{color:var(--dk-gelb)}
+.sd-buehne .gl-pointer{border-top-color:#fff}
+.sd-buehne .rp-grid>.rp-col{background:#fff;color:var(--dk-ink);border:4px solid var(--dk-ink);border-radius:26px;box-shadow:0 10px 0 rgba(0,0,0,.28);padding:22px 20px;align-self:stretch;justify-content:center;box-sizing:border-box}

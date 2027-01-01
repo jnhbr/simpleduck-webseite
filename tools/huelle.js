@@ -113,3 +113,17 @@ document.addEventListener('click', function(e){
   var s = b.getAttribute('data-start');
   if(s === 'slf') openSlfSpiel(); else if(s === 'gruppen') openGruppen(); else if(/^(ruhe|dran|wuerfel|rad)$/.test(s)) openBeamerTools(s);
 });
+
+/* ---------- Bühne: farbige Strahlen wie beim Quiz auch für Ruhephase, Zufall und Gruppen; jede Seite zeigt oben nur ihre eigenen Werkzeuge ---------- */
+openOverlay = (function(alt){ return function(html, zu, kl){
+  kl = kl || '';
+  var k = document.querySelector('.sd-kopf'), f = k && /duck-\w+/.exec(k.className);
+  if(/kz-overlay-beamer/.test(kl) && !/(^|\s)duck(\s|$)/.test(kl)) kl += ' duck ' + (f ? f[0] : 'duck-blau') + ' sd-buehne';
+  var o = alt(html, zu, kl), ruhe = !!document.querySelector('[data-start="ruhe"]');
+  Array.prototype.forEach.call(o.el.querySelectorAll('.kz-bar .kz-tab[data-tab]'), function(b){
+    var t = b.getAttribute('data-tab');
+    if(ruhe && t === 'ruhe'){ var s = document.createElement('div'); s.className = 'kz-bar-title'; s.textContent = '⏱ Ruhephase'; b.parentNode.insertBefore(s, b); }
+    if(ruhe || t === 'ruhe') b.hidden = true;
+  });
+  return o;
+}; })(openOverlay);
