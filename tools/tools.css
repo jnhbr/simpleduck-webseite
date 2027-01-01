@@ -102,6 +102,9 @@ body:not(.sd-nackt) :is(.sd-main,.sd-heft) .btn{box-shadow:none;border:1.5px sol
 .sd-heft{border-top:1px solid #cfd8d4}
 /* Auflösung: Knöpfe über der Rangliste statt darauf */
 .kz-overlay-lsp :has(>.lsp-zwei):has(>.lsp-aktion){display:flex;flex-direction:column;align-items:stretch}.kz-overlay-lsp :has(>.lsp-aktion)>.lsp-zwei{order:2}.kz-overlay-lsp .lsp-aktion{position:static}
+/* Stille Safari: acht Landschaften, darum Knopfleiste unten über die ganze Breite (zwei statt drei Zeilen, man sieht mehr von der Landschaft) */
+.sd-buehne .ss-bar{border-radius:28px}
+@media (min-width:900px){.sd-buehne .ss-bar{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);width:max-content;max-width:min(1020px,calc(100% - 32px));box-sizing:border-box;border-radius:30px}.sd-buehne .ss-panel{margin-bottom:104px}}
 .fo-k{display:flex;flex-wrap:wrap;gap:10px}.fo-k a{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 20px 0 16px;border-radius:999px;color:#fff;font-weight:700;font-size:18px;text-decoration:none;background:#1d2326}.fo-k svg{width:22px;height:22px;fill:#fff;flex:none}.fo-k a:hover{text-decoration:underline;text-underline-offset:4px}.fo-k a:focus-visible{outline:3px solid #f6b223;outline-offset:3px}
 .fo{background:#fff;border-top:1px solid #cfd8d4;color:#1d2326;padding:clamp(22px,3vw,34px) max(4vw,16px)}.fo>div{max-width:1200px;margin:auto;display:flex;gap:18px clamp(20px,4vw,48px);align-items:center;flex-wrap:wrap}.fo img{width:clamp(74px,9vw,112px);height:auto;flex:none}.fo h2{margin:0;font-size:clamp(26px,3vw,38px);line-height:1.1}.fo p{margin:6px 0 0;font-size:18px;line-height:1.4}.fo .fo-t{flex:1 1 260px}
 @media(max-width:560px){.fo-k a{flex:1 1 130px;justify-content:center;padding:0 14px;font-size:17px}}
