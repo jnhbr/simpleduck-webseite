@@ -1,6 +1,6 @@
 // Sichern / Laden: schreibt alles, was die Tools auf diesem Gerät gespeichert haben, in eine Datei und liest sie auf einem anderen Gerät ein. Nichts verlässt den Browser.
 (function(){
-  var ERLAUBT = /^(sd_klassen|sd_namen|sd_namen_zeigen|sd_doc_.+|hl_dran_fair|hl_en_rekord_.+)$/, dlg;
+  var ERLAUBT = /^(sd_klassen|sd_namen|sd_namen_zeigen|sd_doc_.+|sd_turnier|libmt_[a-z0-9_]+|hl_dran_fair|hl_en_rekord_.+)$/, dlg;
   var lies = function(s, d){ try{ var v = JSON.parse(s); return v == null ? d : v; }catch(e){ return d; } };
   var obj = function(x){ return !!x && typeof x === 'object' && !Array.isArray(x); };
   var hole = function(){ var o = {}; try{ Object.keys(localStorage).forEach(function(k){ if(ERLAUBT.test(k)) o[k] = localStorage.getItem(k); }); }catch(e){} return o; };
@@ -24,8 +24,8 @@
     Object.keys(d.daten).forEach(function(s){
       if(!ERLAUBT.test(s) || /^sd_(klassen|namen)$/.test(s)) return;
       var v = lies(d.daten[s], null); if(v == null) return;
-      if(s.indexOf('sd_doc_') !== 0){ if(typeof v !== 'object') o.rest[s] = JSON.stringify(putz(v, '', 0)); return; }
-      if(!obj(v) || (s.indexOf('sd_doc_quizzes/') === 0 && !(typeof v.title === 'string' && Array.isArray(v.questions) && v.questions.every(function(f){ return obj(f) && typeof f.q === 'string' && Array.isArray(f.a); })))) return;
+      if(s.indexOf('sd_doc_') !== 0){ if(/^libmt_/.test(s) ? (typeof v === 'number' && v >= 0 && v < 1e6) : typeof v === 'object') o.rest[s] = JSON.stringify(putz(v, '', 0)); return; }
+      if(!obj(v) || (s.indexOf('sd_doc_quizzes/') === 0 && !(typeof v.title === 'string' && Array.isArray(v.questions) && v.questions.every(function(f){ return obj(f) && typeof f.q === 'string' && (v.art === 'schaetz' ? typeof f.w === 'number' : Array.isArray(f.a)); })))) return;
       o.docs[s.replace(/[<>"`]/g, '')] = JSON.stringify(putz(v, '', 0));
     });
     return o;
@@ -48,7 +48,7 @@
   var inhalt = function(klassen, docs){
     var n = Object.keys(klassen).filter(function(k){ return klassen[k].length; }), q = docs.filter(function(s){ return s.indexOf('sd_doc_quizzes/') === 0; }).length, t = [];
     if(n.length) t.push(zahl(n.length, 'Klassenliste', 'Klassenlisten') + ' (' + n.join(', ') + ')'); if(q) t.push(zahl(q, 'eigenes Quiz', 'eigene Quizze'));
-    if(docs.length > q) t.push('Sitzpläne und Einstellungen'); return t;
+    if(docs.length > q) t.push('Sitzpläne, Übungsstand und Einstellungen'); return t;
   };
   var el = function(tag, text, kl){ var e = document.createElement(tag); if(text) e.textContent = text; if(kl) e.className = kl; if(tag === 'button') e.type = 'button'; return e; };
   function zeige(teile){ dlg.textContent = ''; teile.forEach(function(t){ dlg.appendChild(t); }); }

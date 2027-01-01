@@ -13,6 +13,7 @@ var Raum = {ws:null, pin:'', rolle:'', geheim:'', uid:'', nr:0, warten:{}, hoere
       if(m.hallo){ fertig = true; Raum.versuch = 0; Raum.uid = m.hallo; Object.keys(Raum.hoerer).forEach(function(p){ ws.send(JSON.stringify({a:'hoer', p:p})); }); if(ok) ok(m.hallo); return; }
       if(m.n){ var w = Raum.warten[m.n]; delete Raum.warten[m.n]; if(w){ if(m.f) w[1](new Error(m.f)); else w[0](m.d); } return; }
       if(m.p === 's' && m.d && m.d.lebt) m.d.lebt = Date.now();   // eigene Uhr: fremde Geräte-Uhren gehen oft falsch
+      if(m.p === 'spielantworten') m.d.forEach(function(x){ var t = x.d.at; x.d.at = {toMillis:function(){ return t; }, valueOf:function(){ return t; }}; });   // die Spiele erwarten die Zeit des Servers in dieser Form
       (Raum.hoerer[m.p] || []).forEach(function(f){ f(m.d); });
     };
     ws.onclose = function(e){
@@ -30,8 +31,8 @@ var Raum = {ws:null, pin:'', rolle:'', geheim:'', uid:'', nr:0, warten:{}, hoere
   setz:function(p, d, misch){
     if(Raum.zu) return Promise.resolve();
     var r = Raum.ruf('setz', p, d, misch);
-    if(p === 's' && d.state === 'lobby') Raum.begonnen = true;
-    if(p === 's' && d.state === 'idle' && Raum.begonnen) r = r.then(function(){ return Raum.ruf('ende'); }).catch(nichts).then(Raum.trenne);   // Quiz beendet: Raum sofort löschen
+    if((p === 's' && d.state === 'lobby') || (p === 'spiel' && d.phase === 'lobby')) Raum.begonnen = true;
+    if(((p === 's' && d.state === 'idle') || (p === 'spiel' && d.aktiv === false)) && Raum.begonnen) r = r.then(function(){ return Raum.ruf('ende'); }).catch(nichts).then(Raum.trenne);   // Quiz beendet: Raum sofort löschen
     return r;
   },
   hoer:function(p, f){
@@ -47,9 +48,9 @@ function sdRaumAuf(){
   return fetch(RAUM_ADRESSE + '/neu', {method:'POST'}).then(function(r){ if(!r.ok) throw new Error('Server ' + r.status); return r.json(); }).then(function(r){
     stopQuizWatcher();
     return Raum.verbinde(r.pin, 'lp', r.geheim);
-  }).then(function(){ startQuizWatcher(); return sdLies('namen_zeigen', false) ? Raum.ruf('setz', 'namen', {l:sdRoster(false).map(function(s){ return s.displayName; })}) : null; });
+  }).then(function(){ startQuizWatcher(); if(lsp.unsub !== undefined){ if(lsp.unsub) lsp.unsub(); lsp.unsub = null; lsp.session = null; startLspWatcher(); } return sdLies('namen_zeigen', false) ? Raum.ruf('setz', 'namen', {l:sdRoster(false).map(function(s){ return s.displayName; })}) : null; });
 }
-Raum.ende = function(grund){ if(Raum.rolle === 'lp' && quizLive.overlay){ toast('Der Raum wurde geschlossen: ' + grund, 'fehler'); quizLive.overlay.close(); } };
+Raum.ende = function(grund){ if(Raum.rolle === 'lp' && quizLive.overlay){ toast('Der Raum wurde geschlossen: ' + grund, 'fehler'); quizLive.overlay.close(); } else if(Raum.rolle === 'lp' && lsp.overlay){ toast('Der Raum wurde geschlossen: ' + grund, 'fehler'); lsp.overlay.close(); } };
 function raumEinladung(){
   var u = location.origin + (/localhost|127/.test(location.hostname) ? '/mitmachen.html' : '/mitmachen'), q = qrcode(0, 'M');
   q.addData(u + '#' + Raum.pin); q.make();
@@ -61,7 +62,7 @@ document.addEventListener('click', function(e){
   if(b.hasAttribute('data-sdweg')) return Raum.ruf('raus', b.getAttribute('data-sdweg')).catch(nichts);
   if(!sdNamen().length){ toast('Bitte zuerst eine Klassenliste eingeben (Knopf 👥 auf der Quiz-Seite).'); return; }
   var an = !sdLies('namen_zeigen', false); sdSetz('namen_zeigen', an);
-  Raum.ruf('setz', 'namen', {l:an ? sdRoster(false).map(function(s){ return s.displayName; }) : []}).then(function(){ quizLive.sig = null; });
+  Raum.ruf('setz', 'namen', {l:an ? sdRoster(false).map(function(s){ return s.displayName; }) : []}).then(function(){ quizLive.sig = null; if(lsp.overlay){ lsp.sig = null; lspPaintHost(); } });
 });
 window.addEventListener('beforeunload', function(e){ if(Raum.rolle === 'lp' && Raum.begonnen && !Raum.zu) e.preventDefault(); });
-if(RAUM_ADRESSE.indexOf('http') !== 0) delete SPIEL_ARTEN.quiz;   // noch kein Server: nur die Spiele am Beamer
+if(RAUM_ADRESSE.indexOf('http') !== 0) ['quiz', 'bingo', 'buzzer'].forEach(function(k){ delete SPIEL_ARTEN[k]; });   // noch kein Server: nur die Spiele am Beamer

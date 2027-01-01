@@ -2,7 +2,7 @@
 function loadQuizList(){
   getDocs(kcol('quizzes')).then(function(snap){
     var eigene = [], fertige = FRAGEN.map(function(q){ return {id:'sd' + q.id, title:q.titel, fach:q.fach, questions:q.fragen.map(function(f){ return {q:f[0], a:f[1], c:f[2], fix:f[1].length === 2, sec:25}; })}; });
-    snap.forEach(function(d){ eigene.push(Object.assign({id:d.id}, d.data())); });
+    snap.forEach(function(d){ if(!d.data().art) eigene.push(Object.assign({id:d.id}, d.data())); });
     eigene.sort(function(a, b){ return (b.createdAt || 0) - (a.createdAt || 0); });
     var karte = function(q, eigen){ var n = q.questions.length; return '<div class="card qz-row"><div class="qz-row-body"><h3>' + esc(q.title) + '</h3><div class="qz-row-meta">' + n + ' Frage' + (n === 1 ? '' : 'n') + '</div></div><div class="qz-row-actions">' +
       '<button class="btn btn-primary btn-sm" data-sp="' + esc(q.id) + '" type="button">▶︎ Spielen</button>' + (eigen ? '<button class="btn btn-ghost btn-sm" data-ed="' + esc(q.id) + '" type="button">Bearbeiten</button><button class="btn btn-danger btn-sm" data-del="' + esc(q.id) + '" type="button">Löschen</button>' : '') + '</div></div>'; };

@@ -4,6 +4,8 @@ var db = {}, app = document.getElementById('app'), AKT_FENSTER = false, AKT_ZIEL
 var debtHoverActive = false, debtLoadToken = 0, coinHover = {reset:function(){}};
 var sdLies = function(k, d){ try{ var v = JSON.parse(localStorage.getItem('sd_' + k)); return v == null ? d : v; }catch(e){ return d; } };
 var sdSetz = function(k, v){ try{ localStorage.setItem('sd_' + k, JSON.stringify(v)); return true; }catch(e){ return false; } };
+var klasseRoster = {list:[], loaded:true};
+var kzmNachAenderung = function(){}, kzmLoad = function(){ return Promise.resolve([]); }, liveZielInfoHtml = function(){ return ''; };
 var nichts = function(){}, nein = function(){ return false; };
 var clearOverviewWatchers = nichts, clearSubjectWatchers = nichts, aktFertig = nichts, aktMelden = nichts, aktBelegen = nichts, aktFreigeben = nichts, undoMerken = nichts, kzmAblageVerdrahten = nichts;
 var aktIstBuehne = nein, isLeitung = nein, alsSchueler = nein, klasseWriteGuard = nein, istJan = function(){ return true; }, aktBuehnen = function(){ return []; };
@@ -63,9 +65,9 @@ function mitDialog(onChange, onCancel){
 var sdTeil = function(a){ return a && a.path ? a.path : typeof a === 'string' ? a : ''; };
 function collection(){ return {path:Array.prototype.map.call(arguments, sdTeil).filter(Boolean).join('/')}; }
 function doc(){ var r = collection.apply(null, arguments); if(arguments.length === 1) r.path += '/' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); r.id = r.path.split('/').pop(); return r; }
-function kcol(a){ return {path:'k/' + state.klasse + '/' + a}; }
+function kcol(){ return {path:['k', state.klasse].concat(Array.prototype.slice.call(arguments)).join('/')}; }
 function kdoc(a, b){ return doc(kcol(a), b); }
-kcol = (function(alt){ return function(a){ return a === 'quizzes' ? {path:'quizzes'} : alt(a); }; })(kcol);   // eigene Quizze gelten für alle Klassen
+kcol = (function(alt){ return function(a){ return a === 'quizzes' ? {path:'quizzes'} : alt.apply(null, arguments); }; })(kcol);   // eigene Quizze gelten für alle Klassen
 function serverTimestamp(){ return Date.now(); }
 function arrayUnion(){ return {__union:Array.prototype.slice.call(arguments)}; }
 var sdObj = function(x){ return !!x && typeof x === 'object' && !Array.isArray(x); };
@@ -77,7 +79,7 @@ function sdMische(alt, neu, tief){
   });
   return o;
 }
-var sdRaumPfad = function(r){ var m = /\/quizSessions\/aktiv(?:\/(.*))?$/.exec(r.path); return m ? m[1] || 's' : null; };
+var sdRaumPfad = function(r){ var m = /\/quizSessions\/(aktiv|spiel)(?:\/(.*))?$/.exec(r.path); return !m ? null : m[1] === 'spiel' ? (m[2] ? 'spiel' + m[2] : 'spiel') : m[2] || 's'; };   // Raum: s + spieler + antworten (Quiz), spiel + spielantworten (Live-Spiele)
 var sdSnap = function(id, d){ return {id:id, ref:null, metadata:{fromCache:false}, exists:function(){ return d != null; }, data:function(){ return d; }}; };
 var sdViele = function(pfad, l){ var s = l.map(function(x){ var e = sdSnap(x.id, x.d); e.ref = {path:pfad + '/' + x.id}; return e; }); return {docs:s, size:s.length, empty:!s.length, metadata:{fromCache:false}, forEach:function(f){ s.forEach(f); }}; };
 function getDoc(r){ var p = sdRaumPfad(r); return p ? Raum.ruf('lies', p).then(function(d){ return sdSnap(r.id, d); }) : Promise.resolve(sdSnap(r.id, sdLies('doc_' + r.path, null))); }
@@ -100,9 +102,11 @@ function writeBatch(){ var l = []; return {set:function(r, d, o){ l.push(functio
 function renderChrome(html){ app.innerHTML = html; }
 function render(){ if(window.sdSeite) window.sdSeite(); }
 function liveZielLaden(){ return sdRaumAuf().then(function(){ return {klassen:[state.klasse], nur:null, liste:null, text:''}; }); }
-SPIEL_ARTEN = Object.assign({quiz:{icon:'🎮', name:'Klassen-Quiz', min:1, wo:'📱 Geräte', kurz:'Alle machen mit PIN auf dem eigenen Gerät mit.'}}, {preis:SPIEL_ARTEN.preis, drei:SPIEL_ARTEN.drei, schiffe:SPIEL_ARTEN.schiffe});
+SPIEL_ARTEN = Object.assign({quiz:{icon:'🎮', name:'Klassen-Quiz', min:1, wo:'📱 Geräte', kurz:'Alle machen mit PIN auf dem eigenen Gerät mit.'}}, {bingo:SPIEL_ARTEN.bingo, buzzer:SPIEL_ARTEN.buzzer, preis:SPIEL_ARTEN.preis, drei:SPIEL_ARTEN.drei, schiffe:SPIEL_ARTEN.schiffe});
 spielStarten = function(art, titel, fragen){
   if(art === 'quiz') quizStartDialog({id:sdQuizId, title:titel, questions:fragen.map(function(f){ return Object.assign({sec:25}, f); })});
+  else if(art === 'bingo') bingoSetup(titel, fragen);
+  else if(art === 'buzzer') buzzerSetup(titel, fragen);
   else tspSetup(art, titel, fragen);
 };
 var sdQuizId = '';
