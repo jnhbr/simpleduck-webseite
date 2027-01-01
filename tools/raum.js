@@ -1,5 +1,5 @@
 // Verbindung zum Quiz-Raum. Der Raum lebt nur im Arbeitsspeicher des Servers und verschwindet nach dem Quiz.
-var RAUM_ADRESSE = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://localhost:8750' : '';
+var RAUM_ADRESSE = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://localhost:8750' : 'https://simpleduck-raum.jnhbr97.workers.dev';
 var Raum = {ws:null, pin:'', rolle:'', geheim:'', uid:'', nr:0, warten:{}, hoerer:{}, zu:true, begonnen:false, versuch:0,
   verbinde:function(pin, rolle, geheim){
     Raum.trenne(); Object.assign(Raum, {pin:pin, rolle:rolle, geheim:geheim, zu:false, begonnen:false, versuch:0, hoerer:{}});
