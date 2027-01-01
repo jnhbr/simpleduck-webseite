@@ -137,7 +137,7 @@ footer h3{color:#fff;font-size:18px;margin-bottom:6px}
   <dt>Wie drucke ich es?</dt><dd>Als einzelne A4-Blätter oder als gefaltetes A4-Heft auf A3.</dd>
   <dt>Passt es zum Lehrplan 21?</dt><dd>Ja. Das Heft für die 1.–3. und die 4.–6. Klasse gehört zu NMG.8 und NMG.9, das Heft für die 7.–9. Klasse zu Räume, Zeiten, Gesellschaften.</dd>
   <dt>Wo kaufe ich es?</dt><dd>Auf eduki, einem Marktplatz für Unterrichtsmaterial. Ein Heft mit Lösungen kostet dort 2,99&nbsp;€. Die Knöpfe auf dieser Seite führen direkt hin.</dd>
-  <dt>Meine Gemeinde fehlt.</dt><dd>Es kommen laufend neue dazu. Schreib deinen Wunsch in die Kommentare unter Dukes Videos.</dd>
+  <dt>Meine Gemeinde fehlt.</dt><dd>Es kommen laufend neue dazu. Klick oben auf der Karte deine Gemeinde an und wünsch dir das Heft per Mail.</dd>
  </dl>
 </div></section>
 
@@ -160,7 +160,7 @@ function zeige(n,hin){
  const schild=`<div class="schild"><h2>${esc(kurz(n))}</h2><span>TG</span></div>`;
  $('#inhalt').innerHTML=h?`<div id="kopf">${schild}<div id="zahlen"><span><b>${zahl(h.einwohner)}</b>Menschen (${h.jahr})</span><span><b>${String(h.flaeche).replace('.',',')} km²</b>Fläche</span><span><b>${h.hoechster} m</b>höchster Punkt</span><span><b>${esc(h.alt)}</b>hiess es früher</span></div></div>
  <div id="hefte">${h.stufen.map(s=>`<article class="heft"><img src="bilder/${h.id}_${s.id}_1.jpg" alt="Umschlag ${esc(n)}, ${s.klasse}" width="640" height="905"><h3>${s.name}, ${s.klasse}</h3><p>${text[s.id]}</p>${s.link?`<a class="knopf" href="${esc(s.link)}">Auf eduki kaufen, 2,99&nbsp;€</a>`:'<span class="knopf bald">Bald auf eduki, 2,99&nbsp;€</span>'}</article>`).join('')}</div>`
- :`<div id="leer"><img src="bilder/duke_9.png" alt="Duke, die Stockente"><div>${schild.replace('class="schild"','class="schild" style="display:inline-block"')}<p class="lead">Zu ${esc(kurz(n))} gibt es noch kein Heft. Wünsch es dir in den Kommentaren unter Dukes Videos. Fertig sind bisher ${Object.keys(D.hefte).join(' und ')}.</p></div></div>`;
+ :`<div id="leer"><img src="bilder/duke_9.png" alt="Duke, die Stockente"><div>${schild.replace('class="schild"','class="schild" style="display:inline-block"')}<p class="lead">Zu ${esc(kurz(n))} ist noch kein Heft online. Brauchst du es für deine Klasse? Schreib uns, dann kommt es früher an die Reihe.</p><p style="margin-top:18px"><a class="knopf" href="mailto:info@simpleduck.ch?subject=${encodeURIComponent('Heft wünschen: '+kurz(n))}&body=${encodeURIComponent('Guten Tag\n\nIch wünsche mir das Heft zu '+kurz(n)+'.\nStufe (1.–3., 4.–6. oder 7.–9. Klasse): \n\nFreundliche Grüsse')}">Heft für ${esc(kurz(n))} wünschen</a></p></div></div>`;
  if(hin)$('#gemeinde').scrollIntoView();
 }
 const liste=q=>{const t=gleich(q.trim()); $('#liste').innerHTML=(t?alle.filter(g=>gleich(g.name).includes(t)).sort((a,b)=>gleich(b.name).startsWith(t)-gleich(a.name).startsWith(t)):[...alle].sort((a,b)=>!!D.hefte[b.name]-!!D.hefte[a.name]||kurz(a.name).localeCompare(kurz(b.name),'de'))).map(g=>`<li><button data-n="${esc(g.name)}">${esc(kurz(g.name))}${D.hefte[g.name]?'<small>Hefte da</small>':''}</button></li>`).join('')||'<li style="padding-top:12px">Diese Gemeinde finde ich im Thurgau nicht.</li>'};
